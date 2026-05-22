@@ -45,7 +45,11 @@ param(
 
     [Parameter(Position = 2)]
     [ValidateSet("background", "bg", "foreground", "fg")]
-    [string]$Mode = "bg"
+    [string]$Mode = "bg",
+
+    [Parameter(Mandatory = $false)]
+    [Alias("h")]
+    [switch]$Help
 )
 
 $ScriptDir  = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -210,6 +214,11 @@ function Show-Help {
 }
 
 # -- Router --------------------------------------------------------------------
+
+if ($Help) {
+    Show-Help
+    return
+}
 
 switch ($Command.ToLower()) {
     "start" {
