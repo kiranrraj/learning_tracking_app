@@ -92,8 +92,8 @@ function Start-Server ([int]$ServerPort = $DefaultPort, [string]$RunMode = "bg")
         return
     }
 
-    # Clear previous log
-    "" | Out-File $LogFile -Encoding utf8
+    # Clear previous log (UTF-8 without BOM)
+    [System.IO.File]::WriteAllText($LogFile, "", (New-Object System.Text.UTF8Encoding($false)))
 
     if ($RunMode -eq "bg" -or $RunMode -eq "background") {
         # BACKGROUND MODE (Hidden window, logging to file)
@@ -112,7 +112,7 @@ function Start-Server ([int]$ServerPort = $DefaultPort, [string]$RunMode = "bg")
         Write-Info "Starting LearnTrack in BACKGROUND on port $ServerPort (PID $($proc.Id))..."
         Start-Sleep -Seconds 4
 
-        $log = if (Test-Path $LogFile) { Get-Content $LogFile -Raw } else { "" }
+        $log = if (Test-Path $LogFile) { Get-Content $LogFile -Raw -Encoding utf8 } else { "" }
 
         if ($log -match "Application startup complete") {
             Write-Ok "Server is up -> http://127.0.0.1:$ServerPort"
@@ -135,8 +135,12 @@ function Start-Server ([int]$ServerPort = $DefaultPort, [string]$RunMode = "bg")
 
         Push-Location $BackendDir
         try {
-            # Start uvicorn directly and Tee the output to $LogFile
-            uvicorn main:app --reload --port $ServerPort 2>&1 | Tee-Object -FilePath $LogFile
+            # Start uvicorn directly, output to console, and write in UTF-8 (No BOM) to log file
+            $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+            uvicorn main:app --reload --port $ServerPort 2>&1 | ForEach-Object {
+                $_
+                [System.IO.File]::AppendAllText($LogFile, "$_`r`n", $utf8NoBom)
+            }
         } finally {
             Pop-Location
             Remove-Item $PortFile -ErrorAction SilentlyContinue
@@ -166,7 +170,7 @@ function Show-Logs {
     }
     Write-Info "Streaming logs - press Ctrl+C to exit"
     Write-Host ""
-    Get-Content $LogFile -Tail 40 -Wait
+    Get-Content $LogFile -Tail 40 -Wait -Encoding utf8
 }
 
 function Show-Status {
