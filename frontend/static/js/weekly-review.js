@@ -130,8 +130,9 @@ async function saveWeeklyReview() {
     });
     renderWeeklyReviews();
     showSnack('Review saved.', 'success');
-  } catch {
-    showSnack('Could not save review.', 'error');
+  } catch (err) {
+    console.error('Error saving weekly review:', err);
+    showSnack(err.message || 'Could not save review.', 'error');
   }
 }
 
@@ -142,7 +143,8 @@ async function deleteWeeklyReview(id) {
     state.weeklyReviews = (state.weeklyReviews || []).filter(r => r.id !== id);
     renderWeeklyReviews();
     showSnack('Review deleted.', 'success');
-  } catch {
-    showSnack('Could not delete review.', 'error');
+  } catch (err) {
+    console.error('Error deleting weekly review:', err);
+    showSnack(err.message || 'Could not delete review.', 'error');
   }
 }

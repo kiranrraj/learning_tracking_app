@@ -240,8 +240,9 @@ async function saveConfig() {
     renderAll();
     populateSettingsForm(state.journey);
     showSnack('Settings saved.', 'success');
-  } catch {
-    showSnack('Error saving settings.', 'error');
+  } catch (err) {
+    console.error('Error saving settings:', err);
+    showSnack(err.message || 'Error saving settings.', 'error');
   }
 }
 
@@ -251,8 +252,9 @@ async function resetStartDate() {
     await apiFetch('/config/start-date', { method: 'DELETE' });
     await loadAll();
     showSnack('Start date cleared.', 'success');
-  } catch {
-    showSnack('Could not clear the start date.', 'error');
+  } catch (err) {
+    console.error('Error resetting start date:', err);
+    showSnack(err.message || 'Could not clear the start date.', 'error');
   }
 }
 
@@ -262,8 +264,9 @@ async function clearAllData() {
     await apiFetch('/data', { method: 'DELETE' });
     await loadAll();
     showSnack('All user data cleared.', 'success');
-  } catch {
-    showSnack('Could not clear user data.', 'error');
+  } catch (err) {
+    console.error('Error clearing user data:', err);
+    showSnack(err.message || 'Could not clear user data.', 'error');
   }
 }
 

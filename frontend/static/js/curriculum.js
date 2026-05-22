@@ -85,8 +85,9 @@ async function setTopicFlag(topicId, track, week, flagged) {
       flagged ? "Added to revision list." : "Removed from revision list.",
       "success",
     );
-  } catch {
-    showSnack("Could not update flag.", "error");
+  } catch (err) {
+    console.error("Error updating flag:", err);
+    showSnack(err.message || "Could not update flag.", "error");
   }
 }
 
@@ -166,8 +167,9 @@ async function setTopicMastery(topicId, track, week, mastery) {
       mastery ? `Marked as ${MASTERY_LABELS[mastery]}.` : "Mastery cleared.",
       "success",
     );
-  } catch {
-    showSnack("Could not update mastery.", "error");
+  } catch (err) {
+    console.error("Error updating mastery:", err);
+    showSnack(err.message || "Could not update mastery.", "error");
   }
 }
 

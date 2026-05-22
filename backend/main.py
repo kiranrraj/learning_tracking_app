@@ -16,6 +16,11 @@ from config import DB_NAME, MONGO_URL
 from routes import curriculum, journey, lc_patterns, logs, milestone, progress, resources, stats, topics, weekly_review
 from seed import seed_curriculum
 
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
+
 logger = logging.getLogger(__name__)
 
 

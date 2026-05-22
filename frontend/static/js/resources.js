@@ -170,8 +170,9 @@ async function saveResource() {
     toggleResourceForm();
     renderResourceList();
     showSnack('Resource saved!', 'success');
-  } catch {
-    showSnack('Could not save resource.', 'error');
+  } catch (err) {
+    console.error('Error saving resource:', err);
+    showSnack(err.message || 'Could not save resource.', 'error');
   }
 }
 
@@ -182,8 +183,9 @@ async function deleteResource(id) {
     state.resources = state.resources.filter(r => r.id !== id);
     renderResourceList();
     showSnack('Resource deleted.', 'success');
-  } catch {
-    showSnack('Could not delete resource.', 'error');
+  } catch (err) {
+    console.error('Error deleting resource:', err);
+    showSnack(err.message || 'Could not delete resource.', 'error');
   }
 }
 

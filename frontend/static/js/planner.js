@@ -260,7 +260,6 @@ function renderWeeklyPlanner() {
     updatePlannerDeviations();
   }
 }
-}
 
 async function saveWeeklyPlan(week) {
   const payload = { week };
@@ -280,8 +279,9 @@ async function saveWeeklyPlan(week) {
     _plannerEditing = false;
     renderWeeklyPlanner();
     showSnack('Week plan saved.', 'success');
-  } catch {
-    showSnack('Could not save plan.', 'error');
+  } catch (err) {
+    console.error('Error saving plan:', err);
+    showSnack(err.message || 'Could not save plan.', 'error');
   }
 }
 

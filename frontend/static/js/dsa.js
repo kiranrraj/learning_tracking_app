@@ -228,8 +228,9 @@ async function saveDsaPattern(name) {
     else (state.lcPatterns = state.lcPatterns || []).push(saved);
     renderLCPatterns();
     showSnack('Notes saved!', 'success');
-  } catch {
-    showSnack('Could not save notes.', 'error');
+  } catch (err) {
+    console.error('Error saving pattern notes:', err);
+    showSnack(err.message || 'Could not save notes.', 'error');
   }
 }
 
