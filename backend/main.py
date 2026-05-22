@@ -103,7 +103,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         err_msgs.append(f"Field '{loc}': {msg} (Type: {typ})")
     
     logger.error(
-        "❌ Request validation failed on %s %s!\nErrors:\n  * %s",
+        "Request validation failed on %s %s!\nErrors:\n  * %s",
         request.method,
         request.url.path,
         "\n  * ".join(err_msgs)

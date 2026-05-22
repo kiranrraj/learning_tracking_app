@@ -45,7 +45,7 @@ async def list_logs(
 @router.post("/api/logs", status_code=201)
 async def create_log(entry: LogEntry):
     data = entry.model_dump()
-    logger.info("📝 Creating new study log: date=%s, track=%s, hours=%s", data.get("date"), data.get("track"), data.get("hours"))
+    logger.info("Creating new study log: date=%s, track=%s, hours=%s", data.get("date"), data.get("track"), data.get("hours"))
     try:
         result = await db()["logs"].insert_one(data)
         for resource in data.get("resources", []):
@@ -61,57 +61,57 @@ async def create_log(entry: LogEntry):
                     }
                 )
         doc = await db()["logs"].find_one({"_id": result.inserted_id})
-        logger.info("✅ Study log successfully created in database. ID: %s", str(result.inserted_id))
+        logger.info("Study log successfully created in database. ID: %s", str(result.inserted_id))
         return serialize(doc)
     except Exception as exc:
-        logger.error("❌ Failed to create study log in database: %s", exc)
+        logger.error("Failed to create study log in database: %s", exc)
         raise exc
 
 
 @router.delete("/api/logs/{log_id}")
 async def delete_log(log_id: str):
-    logger.info("🗑️ Attempting to delete study log ID: %s", log_id)
+    logger.info("Attempting to delete study log ID: %s", log_id)
     try:
         oid = ObjectId(log_id)
     except Exception:
-        logger.warning("⚠️ Invalid log ID submitted: %s", log_id)
+        logger.warning("Invalid log ID submitted: %s", log_id)
         raise HTTPException(status_code=400, detail="Invalid log id")
     try:
         result = await db()["logs"].delete_one({"_id": oid})
         if result.deleted_count == 0:
-            logger.warning("⚠️ Study log ID %s not found for deletion.", log_id)
+            logger.warning("Study log ID %s not found for deletion.", log_id)
             raise HTTPException(status_code=404, detail="Log not found")
         await db()["resources"].delete_many({"log_id": log_id})
-        logger.info("✅ Study log ID %s successfully deleted along with associated resources.", log_id)
+        logger.info("Study log ID %s successfully deleted along with associated resources.", log_id)
         return {"deleted": log_id}
     except Exception as exc:
         if isinstance(exc, HTTPException):
             raise exc
-        logger.error("❌ Error deleting study log ID %s: %s", log_id, exc)
+        logger.error("Error deleting study log ID %s: %s", log_id, exc)
         raise exc
 
 
 @router.patch("/api/logs/{log_id}")
 async def update_log(log_id: str, update: LogUpdate):
-    logger.info("✏️ Attempting to update study log ID: %s", log_id)
+    logger.info("Attempting to update study log ID: %s", log_id)
     try:
         oid = ObjectId(log_id)
     except Exception:
-        logger.warning("⚠️ Invalid log ID submitted: %s", log_id)
+        logger.warning("Invalid log ID submitted: %s", log_id)
         raise HTTPException(status_code=400, detail="Invalid log id")
     update_data = {k: v for k, v in update.model_dump(exclude_unset=True).items()}
     if not update_data:
-        logger.warning("⚠️ No fields provided for updating study log ID: %s", log_id)
+        logger.warning("No fields provided for updating study log ID: %s", log_id)
         raise HTTPException(status_code=400, detail="No fields to update")
     try:
         existing = await db()["logs"].find_one({"_id": oid})
         if not existing:
-            logger.warning("⚠️ Study log ID %s not found for update.", log_id)
+            logger.warning("Study log ID %s not found for update.", log_id)
             raise HTTPException(status_code=404, detail="Log not found")
         _ensure_editable(existing)
         result = await db()["logs"].update_one({"_id": oid}, {"$set": update_data})
         if result.matched_count == 0:
-            logger.warning("⚠️ Study log ID %s not matched for update.", log_id)
+            logger.warning("Study log ID %s not matched for update.", log_id)
             raise HTTPException(status_code=404, detail="Log not found")
         doc = await db()["logs"].find_one({"_id": oid})
         if "resources" in update_data:
@@ -128,10 +128,10 @@ async def update_log(log_id: str, update: LogUpdate):
                             "log_id": log_id,
                         }
                     )
-        logger.info("✅ Study log ID %s successfully updated: %s", log_id, update_data)
+        logger.info("Study log ID %s successfully updated: %s", log_id, update_data)
         return serialize(doc)
     except Exception as exc:
         if isinstance(exc, HTTPException):
             raise exc
-        logger.error("❌ Error updating study log ID %s: %s", log_id, exc)
+        logger.error("Error updating study log ID %s: %s", log_id, exc)
         raise exc
