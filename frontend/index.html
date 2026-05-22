@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LearnTrack</title>
+<meta name="description" content="Track your learning journey across System Design, LeetCode, Python, and AI/ML." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/css/base.css?v=20260516-81" />
+<link rel="stylesheet" href="/static/css/layout.css?v=20260516-81" />
+<link rel="stylesheet" href="/static/css/dashboard.css?v=20260516-81" />
+<link rel="stylesheet" href="/static/css/curriculum.css?v=20260516-81" />
+<link rel="stylesheet" href="/static/css/logs.css?v=20260516-81" />
+<link rel="stylesheet" href="/static/css/forms.css?v=20260516-81" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <button class="logo logo-btn" type="button" onclick="switchPage('dashboard')" aria-label="Go to dashboard">
+      <div class="logo-mark">LearnTrack</div>
+    </button>
+
+    <nav>
+      <div class="nav-section nav-section-toggle" id="nav-sec-overview" onclick="toggleNavSection('overview')">
+        Overview <span class="nav-chevron">▾</span>
+      </div>
+      <div class="nav-items" id="nav-items-overview">
+        <button class="nav-btn active" id="nav-dashboard" onclick="switchPage('dashboard')">
+          <span class="nav-icon">◈</span> Dashboard
+        </button>
+        <button class="nav-btn" id="nav-analytics" onclick="switchPage('analytics')">
+          <span class="nav-icon">◐</span> Analytics
+        </button>
+        <button class="nav-btn" id="nav-calendar" onclick="switchPage('calendar')">
+          <span class="nav-icon">▦</span> Calendar
+        </button>
+      </div>
+
+      <div class="nav-section nav-section-toggle" id="nav-sec-daily" onclick="toggleNavSection('daily')">
+        Daily <span class="nav-chevron">▾</span>
+      </div>
+      <div class="nav-items" id="nav-items-daily">
+        <button class="nav-btn" id="nav-addlog" onclick="switchPage('addlog')">
+          <span class="nav-icon">◎</span> Add Daily Log
+        </button>
+        <button class="nav-btn" id="nav-history" onclick="switchPage('history')">
+          <span class="nav-icon">◷</span> Log History
+        </button>
+      </div>
+
+      <div class="nav-section nav-section-toggle" id="nav-sec-learn" onclick="toggleNavSection('learn')">
+        Learn <span class="nav-chevron">▾</span>
+      </div>
+      <div class="nav-items" id="nav-items-learn">
+        <button class="nav-btn" id="nav-curriculum" onclick="switchPage('curriculum')">
+          <span class="nav-icon">◉</span> Curriculum
+        </button>
+        <button class="nav-btn" id="nav-dsa" onclick="switchPage('dsa')">
+          <span class="nav-icon">▩</span> DSA Patterns
+        </button>
+        <button class="nav-btn" id="nav-resources" onclick="switchPage('resources')">
+          <span class="nav-icon">◫</span> Resources
+        </button>
+      </div>
+
+      <div class="nav-section nav-section-toggle" id="nav-sec-plan" onclick="toggleNavSection('plan')">
+        Plan <span class="nav-chevron">▾</span>
+      </div>
+      <div class="nav-items" id="nav-items-plan">
+        <button class="nav-btn" id="nav-planner" onclick="switchPage('planner')">
+          <span class="nav-icon">◧</span> Planner
+        </button>
+        <button class="nav-btn" id="nav-weekly-review" onclick="switchPage('weekly-review')">
+          <span class="nav-icon">◑</span> Weekly Review
+        </button>
+      </div>
+
+      <div class="nav-section nav-section-settings"></div>
+      <button class="nav-btn" id="nav-settings" onclick="switchPage('settings')">
+        <span class="nav-icon">⚙</span> Settings
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ── Mobile top bar ── -->
+  <div class="topbar">
+    <button class="top-logo-btn" type="button" onclick="switchPage('dashboard')" aria-label="Go to dashboard">
+      <div class="logo-mark">LearnTrack</div>
+    </button>
+  </div>
+  <div class="mob-tabs">
+    <button class="mob-tab active" id="mob-dashboard" onclick="switchPage('dashboard')">Dashboard</button>
+    <button class="mob-tab" id="mob-analytics" onclick="switchPage('analytics')">Analytics</button>
+    <button class="mob-tab" id="mob-calendar" onclick="switchPage('calendar')">Calendar</button>
+    <button class="mob-tab" id="mob-addlog" onclick="switchPage('addlog')">Add Log</button>
+    <button class="mob-tab" id="mob-history" onclick="switchPage('history')">History</button>
+    <button class="mob-tab" id="mob-curriculum" onclick="switchPage('curriculum')">Curriculum</button>
+    <button class="mob-tab" id="mob-dsa" onclick="switchPage('dsa')">DSA</button>
+    <button class="mob-tab" id="mob-resources" onclick="switchPage('resources')">Resources</button>
+    <button class="mob-tab" id="mob-planner" onclick="switchPage('planner')">Planner</button>
+    <button class="mob-tab" id="mob-weekly-review" onclick="switchPage('weekly-review')">Review</button>
+    <button class="mob-tab" id="mob-settings" onclick="switchPage('settings')">Settings</button>
+  </div>
+
+  <!-- ── Main — page fragments injected here by app.js ── -->
+  <main class="main" id="page-container"></main>
+
+</div>
+<div class="snackbar" id="snackbar"></div>
+<div class="streak-popup" id="streak-popup">
+  <div class="streak-popup-top">
+    <div class="streak-popup-icon">⚡</div>
+    <div class="streak-popup-body">
+      <div class="streak-popup-title">Protect your streak!</div>
+      <div class="streak-popup-msg">It's after 5 PM — you haven't logged today yet.</div>
+    </div>
+    <button class="streak-popup-close" onclick="dismissStreakAlert()" aria-label="Dismiss">✕</button>
+  </div>
+  <div class="streak-popup-actions">
+    <button class="submit-btn" style="flex:1;padding:9px" onclick="switchPage('addlog');dismissStreakAlert()">Log now →</button>
+  </div>
+</div>
+
+<!-- ── Scripts (load order matters: state → utils → api → ui modules → app) ── -->
+
+
+<script src="/static/js/state.js?v=20260516-81"></script>
+<script src="/static/js/utils.js?v=20260516-81"></script>
+<script src="/static/js/api.js?v=20260516-81"></script>
+<script src="/static/js/nav.js?v=20260516-81"></script>
+<script src="/static/js/ui.js?v=20260516-81"></script>
+<script src="/static/js/dashboard.js?v=20260516-81"></script>
+<script src="/static/js/calendar.js?v=20260516-81"></script>
+<script src="/static/js/charts.js?v=20260516-81"></script>
+<script src="/static/js/planner.js?v=20260516-81"></script>
+<script src="/static/js/analytics.js?v=20260516-81"></script>
+<script src="/static/js/journey.js?v=20260516-81"></script>
+<script src="/static/js/curriculum.js?v=20260516-81"></script>
+<script src="/static/js/logs.js?v=20260516-81"></script>
+<script src="/static/js/settings.js?v=20260516-81"></script>
+<script src="/static/js/weekly-review.js?v=20260516-81"></script>
+<script src="/static/js/timer.js?v=20260516-81"></script>
+<script src="/static/js/resources.js?v=20260516-81"></script>
+<script src="/static/js/dsa.js?v=20260516-81"></script>
+<script src="/static/js/app.js?v=20260516-81"></script>
+</body>
+</html>

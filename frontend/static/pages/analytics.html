@@ -1,0 +1,68 @@
+<section id="page-analytics" class="page">
+  <div class="eyebrow">Charts &amp; trends</div>
+  <h1>Analytics</h1>
+
+  <!-- ── Quick-stat pills ── -->
+  <div class="adv-pills" id="adv-pills"></div>
+
+  <!-- ── Interview Readiness + Weekly Report Card ── -->
+  <div class="analytics-top-row" style="margin-bottom:20px">
+    <div class="adv-card" id="analytics-interview-readiness"></div>
+    <div class="adv-card" id="analytics-weekly-report-card"></div>
+  </div>
+
+  <!-- ── Progress breakdown + Hours by track ── -->
+  <div id="adv-analytics" style="margin-bottom:20px">
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-card-header">
+          <div class="adv-card-title" id="title-progress-breakdown">Progress Breakdown</div>
+          <div class="scope-toggle">
+            <label><input type="radio" name="bar-scope" value="week" checked onchange="setGraphScope('bar', 'week')" /> Week</label>
+            <label><input type="radio" name="bar-scope" value="month" onchange="setGraphScope('bar', 'month')" /> Month</label>
+            <label><input type="radio" name="bar-scope" value="total" onchange="setGraphScope('bar', 'total')" /> Total</label>
+          </div>
+        </div>
+        <div class="bar-chart" id="chart-progress-bar"></div>
+      </div>
+
+      <div class="adv-card">
+        <div class="adv-card-header">
+          <div class="adv-card-title" id="title-area-mix">Hours by Track</div>
+          <div class="scope-toggle">
+            <label><input type="radio" name="pie-scope" value="week" checked onchange="setGraphScope('pie', 'week')" /> Week</label>
+            <label><input type="radio" name="pie-scope" value="month" onchange="setGraphScope('pie', 'month')" /> Month</label>
+            <label><input type="radio" name="pie-scope" value="total" onchange="setGraphScope('pie', 'total')" /> Total</label>
+          </div>
+        </div>
+        <div class="pie-wrap" id="chart-area-pie"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Full journey heatmap ── -->
+  <div class="adv-card" style="margin-bottom:20px">
+    <div class="adv-card-header">
+      <div class="adv-card-title">Full Journey Heatmap</div>
+    </div>
+    <div id="analytics-journey-heatmap"></div>
+  </div>
+
+  <!-- ── Cumulative hours + Confidence trend ── -->
+  <div class="analytics-chart-row">
+    <div class="adv-card">
+      <div class="adv-card-header">
+        <div class="adv-card-title">Cumulative Hours · Planned vs Actual</div>
+      </div>
+      <div id="analytics-cumulative-hours-chart"></div>
+    </div>
+
+    <div class="adv-card">
+      <div class="adv-card-header">
+        <div class="adv-card-title">Confidence Trend by Track</div>
+      </div>
+      <div id="confidence-trend-chart"></div>
+    </div>
+  </div>
+
+</section>

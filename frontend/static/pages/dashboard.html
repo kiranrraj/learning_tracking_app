@@ -1,0 +1,88 @@
+<section id="page-dashboard" class="page active">
+  <div class="eyebrow">Log-driven progress · user-configured target</div>
+  <h1>Your Learning Dashboard</h1>
+
+  <!-- Journey banner + Study timer row -->
+  <div class="dashboard-top-row">
+    <div id="journey-banner" class="journey-banner" style="display:none"></div>
+    <div id="journey-setup" class="journey-setup-card" style="display:none">
+      <div class="journey-setup-text">
+        <strong>Set up your journey</strong>
+        Enter your start date, target duration, and weekly hours goal to unlock week-aware tracking, pacing indicators, and on-track status.
+      </div>
+      <button class="filter-btn" style="white-space:nowrap" onclick="switchPage('settings')">Set up →</button>
+    </div>
+    <div class="dashboard-timer-card" id="dashboard-timer-card">
+      <div class="dtc-label" style="text-align: center;">Study Timer</div>
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+        <div class="timer-display" id="timer-display">00:00:00</div>
+      </div>
+      <div class="timer-btns">
+        <button id="timer-toggle-btn" class="timer-start-btn" onclick="timerToggle()">Start</button>
+        <button id="timer-stop-btn" class="timer-reset-btn" onclick="timerStop()" disabled>Stop</button>
+        <button class="timer-log-btn" onclick="timerLog()">Log</button>
+      </div>
+    </div>
+
+    <div class="dashboard-pomo-card" id="dashboard-pomo-card">
+      <div class="dtc-label" style="text-align: center;">Pomodoro</div>
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px;">
+        <div class="pomo-ring-wrap">
+          <svg class="pomo-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <circle class="pomo-track" cx="40" cy="40" r="32"/>
+            <circle class="pomo-arc" id="pomo-arc" cx="40" cy="40" r="32" transform="rotate(-90 40 40)"/>
+          </svg>
+          <div class="pomo-center">
+            <div class="pomo-time" id="pomo-display">25:00</div>
+            <div class="pomo-mode" id="pomo-mode" data-mode="focus">FOCUS</div>
+          </div>
+        </div>
+        <div class="pomo-sessions" id="pomo-sessions">
+          <span class="pomo-dot"></span><span class="pomo-dot"></span>
+          <span class="pomo-dot"></span><span class="pomo-dot"></span>
+        </div>
+      </div>
+      <div class="timer-btns">
+        <button class="pomo-preset-btn pomo-preset-active" data-mins="25" onclick="pomoSetFocus(25)" style="padding:0">25m</button>
+        <button class="pomo-preset-btn" data-mins="50" onclick="pomoSetFocus(50)" style="padding:0">50m</button>
+        <button id="pomo-toggle-btn" class="timer-start-btn" onclick="pomoToggle()">Start</button>
+        <button class="timer-reset-btn" onclick="pomoReset()">Reset</button>
+      </div>
+    </div>
+    <div class="dashboard-quote-card" id="dashboard-quote-card">
+      <div class="dtc-label" style="text-align: center;">Motivation</div>
+      <div class="quote-text-wrap">
+        <div id="dashboard-quote-text" class="quote-text"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Sunday weekly review prompt -->
+  <div id="sunday-review-prompt" class="sunday-prompt" style="display:none">
+    <div class="sunday-prompt-text">
+      <strong>It's Sunday — time for your weekly review.</strong>
+      Reflect on what went well, what's unclear, and set goals for next week.
+    </div>
+    <button class="filter-btn" style="white-space:nowrap" onclick="switchPage('weekly-review')">Write Review →</button>
+  </div>
+
+  <!-- ── Stat cards ── -->
+  <div class="stats-grid topic-stats-grid" id="topic-stats-grid"></div>
+
+  <!-- Pacing card + Remaining Time -->
+  <div class="pacing-remaining-row" id="pacing-remaining-row" style="display:none">
+    <div id="pacing-card" class="pacing-card"></div>
+    <div id="remaining-time-card"></div>
+  </div>
+
+  <!-- Weekly hit/miss & Pace projection -->
+  <div class="dashboard-split-row" id="hit-miss-pace-row" style="display:none">
+    <div class="adv-card" id="weekly-hit-miss" style="margin-bottom:0"></div>
+    <div class="adv-card" id="pace-projection" style="margin-bottom:0"></div>
+  </div>
+
+  <!-- ── Achievements ── -->
+  <div class="adv-card" id="achievements-card" style="display:none;margin-bottom:20px"></div>
+
+</section>

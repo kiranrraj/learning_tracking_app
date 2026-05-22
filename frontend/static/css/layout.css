@@ -1,0 +1,480 @@
+/* ═══════════════════════════════════════════════════════════════
+   layout.css — app shell, sidebar, mobile nav, main area
+═══════════════════════════════════════════════════════════════ */
+
+/* ── App grid ── */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar) 1fr;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  background: var(--s1);
+  border-right: 1px solid var(--b1);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.logo {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--b1);
+}
+
+.logo-btn,
+.top-logo-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.logo-btn:hover .logo-mark,
+.top-logo-btn:hover .logo-mark {
+  color: var(--gold);
+}
+
+.logo-mark {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--tx);
+  letter-spacing: -0.5px;
+}
+
+.logo-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--tx3);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+nav {
+  padding: 20px 0;
+  flex: 1;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--tx2);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  transition: all .15s;
+}
+
+.nav-btn:hover {
+  color: var(--tx);
+  background: var(--s2);
+}
+
+.nav-btn.active {
+  color: var(--tx);
+  background: var(--s2);
+  border-right: 2px solid var(--gold);
+}
+
+.nav-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.nav-section {
+  padding: 16px 24px 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--tx);
+}
+
+.nav-section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  padding-right: 20px;
+  border-radius: 4px;
+  transition: color .15s;
+}
+
+.nav-section-toggle:hover {
+  color: var(--tx2);
+}
+
+.nav-chevron {
+  font-size: 10px;
+  color: var(--tx2);
+  transition: transform 0.2s ease;
+  line-height: 1;
+}
+
+.nav-section-toggle.collapsed .nav-chevron {
+  transform: rotate(-90deg);
+}
+
+.nav-items {
+  overflow: hidden;
+  max-height: 200px;
+  transition: max-height 0.22s ease;
+}
+
+.nav-items.collapsed {
+  max-height: 0;
+}
+
+.nav-section-settings {
+  padding-top: 10px;
+  border-top: 1px solid var(--b1);
+  margin-top: 6px;
+}
+
+.sidebar-footer {
+  padding: 20px 24px 0;
+  border-top: 1px solid var(--b1);
+}
+
+.phase-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  background: var(--gold-bg);
+  border: 1px solid #4a3510;
+  padding: 5px 10px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* ── Mobile top bar ── */
+.topbar {
+  display: none;
+  background: var(--s1);
+  border-bottom: 1px solid var(--b1);
+  padding: 14px 20px;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar .logo-mark {
+  font-size: 18px;
+}
+
+.mob-tabs {
+  display: none;
+  background: var(--s2);
+  border-bottom: 1px solid var(--b1);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.mob-tab {
+  display: inline-block;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--tx2);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  border-bottom: 2px solid transparent;
+}
+
+.mob-tab.active {
+  color: var(--tx);
+  border-bottom-color: var(--gold);
+}
+
+/* ── Main content area ── */
+.main {
+  padding: 40px 48px 24px;
+  overflow-y: auto;
+}
+
+.system-alert {
+  background: #2a1212;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--tx);
+  display: grid;
+  gap: 6px;
+  line-height: 1.45;
+  margin-bottom: 24px;
+  max-width: 760px;
+  padding: 14px 16px;
+}
+
+.system-alert strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+}
+
+.system-alert span {
+  color: var(--tx2);
+  font-size: 14px;
+}
+
+/* ── Page visibility ── */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.snackbar {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--s2);
+  border: 1px solid var(--b2);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  color: var(--tx);
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: min(520px, calc(100vw - 32px));
+  opacity: 0;
+  padding: 12px 16px;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+  z-index: 500;
+}
+
+.snackbar.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.snackbar.success {
+  border-color: var(--ai);
+}
+
+.snackbar.error {
+  border-color: var(--danger);
+}
+
+.snackbar.info {
+  border-color: var(--gold);
+}
+
+/* ── Streak protection popup ── */
+.streak-popup {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 490;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  background: var(--s2);
+  border: 1px solid var(--danger);
+  border-left: 4px solid var(--danger);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(220, 60, 60, 0.08);
+  padding: 18px 18px 16px;
+  transform: translateX(calc(100% + 40px));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity .25s ease;
+}
+
+.streak-popup.show {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.streak-popup-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.streak-popup-icon {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.streak-popup-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.streak-popup-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--tx);
+  margin-bottom: 4px;
+}
+
+.streak-popup-msg {
+  font-size: 12px;
+  color: var(--tx2);
+  line-height: 1.5;
+}
+
+.streak-popup-close {
+  background: none;
+  border: none;
+  color: var(--tx3);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: color .15s;
+  line-height: 1;
+}
+
+.streak-popup-close:hover { color: var(--tx); }
+
+.streak-popup-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Study session timer ── */
+.timer-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--tx);
+  letter-spacing: 2px;
+  margin: auto 0;
+  text-align: center;
+  line-height: 1;
+}
+
+.timer-btns {
+  display: flex;
+  gap: 5px;
+  width: 100%;
+}
+
+.timer-btns button {
+  flex: 1;
+  padding: 6px 4px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+  letter-spacing: 0.3px;
+}
+
+/* Start / Resume — gold */
+.timer-btns .timer-start-btn,
+#pomo-toggle-btn {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+.timer-btns .timer-start-btn:not(:disabled):hover,
+.timer-btns .timer-start-btn:not(:disabled):active,
+#pomo-toggle-btn:not(:disabled):hover,
+#pomo-toggle-btn:not(:disabled):active {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* Pause — amber */
+.timer-btns .timer-pause-btn {
+  border: 1px solid #f97316;
+  color: #f97316;
+}
+.timer-btns .timer-pause-btn:not(:disabled):hover,
+.timer-btns .timer-pause-btn:not(:disabled):active {
+  background: #f97316;
+  color: var(--bg);
+}
+
+/* Stop / Reset — red */
+.timer-btns .timer-reset-btn {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+.timer-btns .timer-reset-btn:not(:disabled):hover,
+.timer-btns .timer-reset-btn:not(:disabled):active {
+  background: var(--danger);
+  color: var(--bg);
+}
+
+/* Log — green */
+.timer-btns .timer-log-btn {
+  border: 1px solid var(--ai);
+  color: var(--ai);
+}
+.timer-btns .timer-log-btn:hover,
+.timer-btns .timer-log-btn:active {
+  background: var(--ai);
+  color: var(--bg);
+}
+
+/* Disabled state */
+.timer-btns button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    display: flex;
+  }
+
+  .mob-tabs {
+    display: block;
+  }
+
+  .main {
+    padding: 24px 20px 56px;
+  }
+
+  .jb-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+
+}

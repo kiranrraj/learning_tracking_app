@@ -1,0 +1,33 @@
+<section id="page-calendar" class="page">
+  <div class="eyebrow">Daily consistency</div>
+
+  <div class="cal-nav-row">
+    <h1 id="daily-calendar-title">Calendar</h1>
+    <div class="cal-nav-btns">
+      <button class="cal-nav-btn" onclick="calNavPrev()" title="Previous month">&#8249;</button>
+      <button class="cal-nav-btn" id="cal-nav-next" onclick="calNavNext()" title="Next month">&#8250;</button>
+    </div>
+  </div>
+
+  <div class="daily-grid">
+    <div class="daily-card">
+      <div class="daily-calendar" id="daily-calendar"></div>
+      <div class="calendar-legend">
+        <span><i class="ok"></i>Low</span>
+        <span><i class="ok-warm"></i>Medium</span>
+        <span><i class="ok-hot"></i>High</span>
+        <span><i class="miss"></i>Missed</span>
+        <span><i class="free"></i>Sunday</span>
+      </div>
+    </div>
+    <div class="daily-card" id="day-log-panel">
+      <div class="empty-state" style="padding:20px 0">Select a day to inspect logs or add one.</div>
+    </div>
+  </div>
+
+  <!-- ── Monthly analytics below the calendar ── -->
+  <div id="cal-streak"></div>
+  <div id="calendar-stats"></div>
+
+
+</section>

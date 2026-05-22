@@ -1,0 +1,178 @@
+<section id="page-settings" class="page">
+  <div class="eyebrow">Configuration</div>
+  <h1>Journey Settings</h1>
+
+  <div class="settings-layout">
+
+    <!-- ── Left: Form cards ── -->
+    <div class="settings-left">
+
+      <!-- Active journey summary (populated by JS) -->
+      <div id="journey-summary-card" class="form-card" style="display:none"></div>
+
+      <!-- Streak Freeze Shield (populated by JS) -->
+      <div id="settings-streak-freeze-card" class="form-card" style="display:none;margin-top:24px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <span style="font-size:24px">🛡️</span>
+          <div>
+            <div style="font-size:16px;font-weight:700;color:var(--gold)">Streak Freeze Shield</div>
+            <div class="form-hint" style="margin-top:2px">Freeze study days to protect your streak.</div>
+          </div>
+        </div>
+        
+        <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+          <button class="study-day-btn" id="btn-freeze-today" onclick="freezeToday()" style="flex:1;text-align:center;border-color:var(--gold);color:var(--gold);min-width:140px" type="button">⚡ Freeze Today</button>
+          <div style="display:flex;gap:6px;flex:1;min-width:180px">
+            <input type="date" id="freeze-date-picker" style="flex:1;padding:6px 10px;background:#141920;border:1px solid #232c3a;color:var(--tx1);border-radius:6px;font-size:12px" />
+            <button class="study-day-btn active" onclick="addFreezeDate()" style="padding:6px 12px;font-size:12px;background:var(--gold);border-color:var(--gold);color:#141920;font-weight:600" type="button">+</button>
+          </div>
+        </div>
+
+        <div id="frozen-dates-list" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      </div>
+
+      <!-- Setup / edit form -->
+      <div id="settings-form-card" class="form-card" style="display:none">
+
+        <!-- Section 1: Timeline -->
+        <div class="cfg-section">
+          <div class="cfg-section-label"><span class="cfg-section-num">01</span> Timeline</div>
+
+          <div class="form-group">
+            <label class="form-label">Start Date <span>*</span></label>
+            <input type="date" id="cfg-start-date" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Duration</label>
+            <div class="duration-toggle">
+              <button class="dur-mode-btn active" id="dur-btn-hours"  onclick="setDurMode('hours')">Hours</button>
+              <button class="dur-mode-btn"        id="dur-btn-days"   onclick="setDurMode('days')">Days</button>
+              <button class="dur-mode-btn"        id="dur-btn-weeks"  onclick="setDurMode('weeks')">Weeks</button>
+              <button class="dur-mode-btn"        id="dur-btn-months" onclick="setDurMode('months')">Months</button>
+            </div>
+            <div class="duration-inputs">
+              <div id="dur-hours-wrap">
+                <input type="number" id="cfg-total-hours" min="1" step="1" placeholder="Total hours e.g. 780" />
+                <div class="form-hint">Weeks = total hours ÷ weekly goal</div>
+              </div>
+              <div id="dur-days-wrap" style="display:none">
+                <input type="number" id="cfg-duration-days" min="1" max="3650" step="1" placeholder="Total days e.g. 270" />
+              </div>
+              <div id="dur-weeks-wrap" style="display:none">
+                <input type="number" id="cfg-duration-weeks" min="1" max="520" step="1" placeholder="Total weeks e.g. 39" />
+              </div>
+              <div id="dur-months-wrap" style="display:none">
+                <input type="number" id="cfg-duration-months" min="1" max="120" step="1" placeholder="Total months e.g. 9" />
+              </div>
+            </div>
+            <div id="duration-calc" class="duration-calc"></div>
+          </div>
+        </div>
+
+        <!-- Section 2: Targets -->
+        <div class="cfg-section">
+          <div class="cfg-section-label"><span class="cfg-section-num">02</span> Weekly Targets</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Hours / Week <span>*</span></label>
+              <input type="number" id="cfg-hours-goal" min="1" max="80" step="0.5" placeholder="e.g. 20" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">LeetCode / Week</label>
+              <input type="number" id="cfg-leetcode-goal" min="0" max="100" step="1" placeholder="e.g. 6" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">LC Difficulty Breakdown <span class="form-hint" style="margin-left:4px">(optional)</span></label>
+            <div class="lc-diff-goals-row">
+              <div class="lc-diff-goal-field">
+                <span class="lc-diff-label" style="color:var(--ai)">Easy</span>
+                <input type="number" id="cfg-lc-easy" min="0" max="50" step="1" placeholder="0" />
+              </div>
+              <div class="lc-diff-goal-field">
+                <span class="lc-diff-label" style="color:var(--gold)">Med</span>
+                <input type="number" id="cfg-lc-medium" min="0" max="50" step="1" placeholder="0" />
+              </div>
+              <div class="lc-diff-goal-field">
+                <span class="lc-diff-label" style="color:var(--danger)">Hard</span>
+                <input type="number" id="cfg-lc-hard" min="0" max="50" step="1" placeholder="0" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Technical Focus -->
+        <div class="cfg-section cfg-section-last">
+          <div class="cfg-section-label"><span class="cfg-section-num">03</span> Technical Focus</div>
+
+          <div class="form-group">
+            <label class="form-label">DSA vs System Design <span class="form-hint" style="margin-left:4px">(50% technical pool)</span></label>
+            <div class="split-slider-wrap">
+              <div class="split-bar">
+                <div class="split-bar-dsa" id="cfg-dsa-bar" style="width:40%"></div>
+                <div class="split-bar-sd"  id="cfg-sd-bar"  style="width:60%"></div>
+              </div>
+              <input type="range" id="cfg-dsa-ratio" class="ratio-range" min="20" max="80" step="5" value="40" />
+              <div class="split-slider-labels">
+                <span class="split-slider-label" style="color:var(--gold)">DSA <span id="cfg-dsa-pct">20% total</span></span>
+                <span class="split-slider-label" style="color:var(--sd)">SD <span id="cfg-sd-pct">30% total</span></span>
+              </div>
+            </div>
+            <div class="form-hint">Default 40/60 — recommended for 4+ yrs experience</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">Study Days</label>
+            <div class="study-days-picker" id="cfg-study-days">
+              <button class="study-day-btn active" data-day="1" type="button">Mon</button>
+              <button class="study-day-btn active" data-day="2" type="button">Tue</button>
+              <button class="study-day-btn active" data-day="3" type="button">Wed</button>
+              <button class="study-day-btn active" data-day="4" type="button">Thu</button>
+              <button class="study-day-btn active" data-day="5" type="button">Fri</button>
+              <button class="study-day-btn active" data-day="6" type="button">Sat</button>
+              <button class="study-day-btn"        data-day="7" type="button">Sun</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cfg-actions">
+          <button class="submit-btn" onclick="saveConfig()">Save Settings</button>
+          <button class="secondary-btn" id="settings-cancel-btn" style="display:none" onclick="populateSettingsForm(state.journey)">Cancel</button>
+        </div>
+
+      </div>
+
+      <!-- Danger zone -->
+      <div id="settings-danger-zone" class="form-card danger-zone" style="display:none;margin-top:24px">
+        <div class="danger-zone-label">Danger Zone</div>
+        <div class="danger-zone-row">
+          <div>
+            <div class="danger-zone-title">Clear Start Date</div>
+            <div class="danger-zone-desc">Removes journey config. Logs and curriculum kept.</div>
+          </div>
+          <button class="danger-btn" onclick="resetStartDate()">Clear</button>
+        </div>
+        <div class="danger-zone-row">
+          <div>
+            <div class="danger-zone-title">Start a New Journey</div>
+            <div class="danger-zone-desc">Deletes all logs, reviews, notes, and journey config.</div>
+          </div>
+          <button class="danger-btn" onclick="clearAllData()">Clear All</button>
+        </div>
+      </div>
+
+    </div><!-- /.settings-left -->
+
+    <!-- ── Right: Live feasibility panel ── -->
+    <div class="settings-right">
+      <div id="cfg-feasibility" class="cfg-feasibility" style="display:none">
+        <div class="feas-loading-bar" id="feas-loading" style="display:none"></div>
+        <div id="feas-content"></div>
+      </div>
+    </div>
+
+  </div><!-- /.settings-layout -->
+</section>

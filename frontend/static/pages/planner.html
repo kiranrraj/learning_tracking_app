@@ -1,0 +1,25 @@
+<section id="page-planner" class="page">
+  <div class="eyebrow">Planning &amp; goals</div>
+  <h1>Planner</h1>
+
+  <!-- ── Today's study plan (auto-computed from weekly plan) ── -->
+  <div id="daily-study-plan" style="margin-bottom:24px"></div>
+
+  <!-- ── Weekly planner with week nav ── -->
+  <div id="weekly-planner-section" style="display:none;margin-bottom:24px">
+    <div class="adv-card">
+      <div class="adv-card-header">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="cal-nav-btn" onclick="plannerNavPrev()" title="Previous week">&#8249;</button>
+          <div class="adv-card-title" id="weekly-planner-title">Week Plan</div>
+          <button class="cal-nav-btn" id="planner-nav-next" onclick="plannerNavNext()" title="Next week">&#8250;</button>
+        </div>
+        <button class="secondary-btn" id="planner-edit-btn" style="font-size:11px;padding:5px 12px" onclick="togglePlannerEdit()">Edit Plan</button>
+      </div>
+      <div id="weekly-planner-pacing"></div>
+      <div id="weekly-planner"></div>
+    </div>
+  </div>
+
+
+</section>

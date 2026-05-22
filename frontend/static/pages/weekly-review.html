@@ -1,0 +1,76 @@
+<section id="page-weekly-review" class="page">
+  <div class="eyebrow">Reflection &amp; planning</div>
+  <h1>Weekly Review</h1>
+
+  <div class="wr-layout">
+
+    <!-- ── Left: form ── -->
+    <div class="wr-form-col">
+      <div class="wr-form-card">
+        <div class="wr-form-title" id="wr-form-title">New Review</div>
+        <div class="form-row" style="margin-bottom:16px">
+          <div class="form-group">
+            <label class="form-label">Review Date <span>*</span></label>
+            <input type="date" id="wr-date" onchange="updateReviewWeek()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Journey Week</label>
+            <input type="number" id="wr-week" min="1" max="200" placeholder="Auto" readonly style="background:var(--s2);color:var(--tx3)" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">What went well this week? <span>*</span></label>
+          <textarea id="wr-went-well" rows="4" placeholder="Topics you nailed, habits that stuck, wins big or small…"></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">What is still unclear?</label>
+          <textarea id="wr-unclear" rows="3" placeholder="Concepts that feel fuzzy, things you need to revisit…"></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:18px">
+          <label class="form-label">Goals for next week</label>
+          <textarea id="wr-goals" rows="3" placeholder="Topics, problems, or habits to focus on next week…"></textarea>
+        </div>
+
+        <!-- ── Hour targets for next week ── -->
+        <div class="wr-targets-section">
+          <div class="form-label" style="margin-bottom:12px">Next week hour targets</div>
+          <div class="wr-targets-grid">
+            <div class="wr-target-row">
+              <span class="wr-target-label" style="color:var(--py)">Python</span>
+              <input type="number" id="wr-python" min="0" max="40" step="0.5" placeholder="0" />
+              <span class="wr-target-unit">h</span>
+            </div>
+            <div class="wr-target-row">
+              <span class="wr-target-label" style="color:var(--ai)">AI / ML</span>
+              <input type="number" id="wr-ai" min="0" max="40" step="0.5" placeholder="0" />
+              <span class="wr-target-unit">h</span>
+            </div>
+            <div class="wr-target-row">
+              <span class="wr-target-label" style="color:var(--sd)">System Design</span>
+              <input type="number" id="wr-sd" min="0" max="40" step="0.5" placeholder="0" />
+              <span class="wr-target-unit">h</span>
+            </div>
+            <div class="wr-target-row">
+              <span class="wr-target-label" style="color:var(--gold)">DSA</span>
+              <input type="number" id="wr-leetcode" min="0" max="40" step="0.5" placeholder="0" />
+              <span class="wr-target-unit">h</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="submit-btn" type="button" onclick="saveWeeklyReview()">Save Review</button>
+      </div>
+    </div>
+
+    <!-- ── Right: past reviews ── -->
+    <div class="wr-history-col">
+      <div class="wr-history-header">
+        <span class="eyebrow" style="margin:0">Past Reviews</span>
+        <span class="wr-history-count" id="wr-history-count"></span>
+      </div>
+      <div class="wr-history-scroll" id="weekly-review-list"></div>
+    </div>
+
+  </div>
+
+</section>

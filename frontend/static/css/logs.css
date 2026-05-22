@@ -1,0 +1,578 @@
+/* ═══════════════════════════════════════════════════════════════
+   logs.css — log cards, filter tabs, history page
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Log card (accordion) ── */
+.log-card {
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-left-width: 3px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color .15s;
+}
+
+.log-card.python   { border-left-color: var(--py); }
+.log-card.ai       { border-left-color: var(--ai); }
+.log-card.sd       { border-left-color: var(--sd); }
+.log-card.leetcode { border-left-color: var(--sd); }
+
+.log-card[open] { border-color: var(--b2); border-left-color: inherit; }
+
+.log-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.log-summary::-webkit-details-marker { display: none; }
+
+.log-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.log-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--tx2);
+}
+
+.log-title {
+  flex: 1;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.log-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.log-toggle {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--b2);
+  border-radius: 7px;
+  background: var(--s3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx2);
+  font-size: 15px;
+  line-height: 1;
+  transition: all .2s;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.log-card[open] .log-toggle {
+  background: var(--b1);
+  color: var(--tx);
+  transform: rotate(180deg);
+}
+
+/* ── Expanded body ── */
+.log-body {
+  padding: 16px 18px 20px;
+  border-top: 1px solid var(--b1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.log-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--tx2);
+  margin-bottom: 8px;
+}
+
+.log-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.log-list li {
+  font-size: 14px;
+  color: var(--tx);
+  line-height: 1.65;
+}
+
+/* ── Pills ── */
+.track-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.track-badge.python   { background: var(--py-bg); color: var(--py); border: 1px solid #1a4070; }
+.track-badge.ai       { background: var(--ai-bg); color: var(--ai); border: 1px solid #0f4030; }
+.track-badge.sd       { background: var(--sd-bg); color: var(--sd); border: 1px solid #332060; }
+.track-badge.leetcode { background: var(--sd-bg); color: var(--sd); border: 1px solid #332060; }
+
+.week-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--tx2);
+  background: var(--s3);
+  border: 1px solid var(--b1);
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+.hours-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-bg);
+  border: 1px solid #4a3510;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+.log-lc-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--sd);
+  background: var(--sd-bg);
+  border: 1px solid #332060;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+/* ── Action buttons ── */
+.edit-btn, .delete-btn, .confirm-btn {
+  background: none;
+  border: 1px solid var(--b1);
+  border-radius: 6px;
+  color: var(--tx3);
+  font-size: 11px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.edit-btn:hover   { border-color: var(--py); color: var(--py); }
+.delete-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+.edit-locked {
+  color: var(--tx3);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+}
+
+.delete-confirm-wrap { display: flex; align-items: center; gap: 8px; }
+.del-confirm-msg { font-size: 11px; color: var(--danger); font-family: 'JetBrains Mono', monospace; }
+.confirm-btn.yes { border-color: var(--danger); color: var(--danger); }
+.confirm-btn.yes:hover { background: var(--danger); color: white; }
+.confirm-btn.no:hover  { border-color: var(--tx2); color: var(--tx2); }
+
+/* ── LC problem list (in log card body) ── */
+.lcp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lcp-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--s3);
+  border: 1px solid var(--b1);
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.lcp-status-icon {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 14px;
+}
+
+.lcp-name-text {
+  flex: 1;
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.lcp-diff-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+
+.lcp-diff-easy   { background: var(--ai-bg); color: var(--ai); border: 1px solid #0f4030; }
+.lcp-diff-medium { background: var(--gold-bg); color: var(--gold); border: 1px solid #4a3510; }
+.lcp-diff-hard   { background: #2a0a0a; color: var(--danger); border: 1px solid #4a1010; }
+
+.lcp-pattern-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--tx3);
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+.lcp-solved   .lcp-status-icon { color: var(--ai); }
+.lcp-struggled .lcp-status-icon { color: var(--gold); }
+.lcp-revisit  .lcp-status-icon { color: var(--danger); }
+
+/* ── DSA overview stats (history page) ── */
+.dsa-stats-card {
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.dsa-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.dsa-stats-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 60px;
+}
+
+.dsa-stats-total strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--tx);
+  line-height: 1;
+}
+
+.dsa-stats-total em {
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--tx3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-style: normal;
+}
+
+.dsa-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dsa-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--b1);
+  background: var(--s3);
+  color: var(--tx2);
+}
+
+.dsa-pill.lcp-solved    { background: var(--ai-bg); color: var(--ai); border-color: #0f4030; }
+.dsa-pill.lcp-struggled { background: var(--gold-bg); color: var(--gold); border-color: #4a3510; }
+.dsa-pill.lcp-revisit   { background: #2a0a0a; color: var(--danger); border-color: #4a1010; }
+.dsa-pill.lcp-diff-easy   { color: var(--ai); }
+.dsa-pill.lcp-diff-medium { color: var(--gold); }
+.dsa-pill.lcp-diff-hard   { color: var(--danger); }
+
+.dsa-patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dsa-pattern-tag {
+  background: var(--s3);
+  border: 1px solid var(--b1);
+  border-radius: 6px;
+  color: var(--tx2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 4px 10px;
+}
+
+.dsa-pattern-tag strong {
+  color: var(--tx);
+}
+
+/* ── Confidence badge ── */
+.conf-badge {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--tx3);
+}
+
+.conf-badge.conf-1 { color: var(--danger); }
+.conf-badge.conf-2 { color: #d97706; }
+.conf-badge.conf-3 { color: var(--gold); }
+.conf-badge.conf-4 { color: var(--py); }
+.conf-badge.conf-5 { color: var(--ai); }
+
+/* ── Weekly review page layout ── */
+.wr-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.wr-form-col {
+  position: sticky;
+  top: 24px;
+}
+
+.wr-form-card {
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-radius: 14px;
+  padding: 24px 28px;
+}
+
+.wr-form-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--tx);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--b1);
+}
+
+.wr-history-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+}
+
+.wr-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.wr-history-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--tx3);
+}
+
+.wr-history-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.wr-empty-state {
+  color: var(--tx3);
+  font-size: 13px;
+  text-align: center;
+  padding: 48px 24px;
+  line-height: 1.7;
+  background: var(--s2);
+  border: 1px dashed var(--b1);
+  border-radius: 12px;
+}
+
+@media (max-width: 860px) {
+  .wr-layout {
+    grid-template-columns: 1fr;
+  }
+  .wr-form-col {
+    position: static;
+  }
+}
+
+/* ── Weekly review cards ── */
+.wr-card {
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-left: 3px solid var(--ai);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wr-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.wr-date-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--tx);
+}
+
+.wr-week-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ai);
+  margin-top: 3px;
+}
+
+.wr-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wr-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--tx3);
+}
+
+.wr-text {
+  font-size: 14px;
+  color: var(--tx);
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+/* ── Weekly review — hour targets ── */
+.wr-targets-section {
+  background: var(--s3);
+  border: 1px solid var(--b1);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.wr-targets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.wr-target-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wr-target-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 90px;
+}
+
+.wr-target-row input {
+  width: 60px;
+  text-align: right;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.wr-target-unit {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--tx3);
+}
+
+/* ── Target chips in review history cards ── */
+.wr-targets-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.wr-target-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--s3);
+  border: 1px solid var(--b1);
+}
+
+/* ── Milestone compact card in review sidebar ── */
+.wr-milestone-card {
+  padding: 14px 16px;
+}
+
+/* ── Filter tabs (history page) ── */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 7px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--b1);
+  background: none;
+  color: var(--tx2);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.filter-btn:hover { color: var(--tx); }
+.filter-btn.active { background: var(--s2); border-color: var(--b2); color: var(--tx); }
+
+/* ── History search ── */
+.history-search { margin-bottom: 16px; }
+.history-search input {
+  padding: 12px 16px;
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-radius: 8px;
+  font-size: 14px;
+}

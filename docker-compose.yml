@@ -1,0 +1,13 @@
+
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      # host.docker.internal resolves to the internal IP address used by the host
+      - MONGO_URL=mongodb://mongoAdmin:H3110%40W0r1d%40V3RY%40Str0ng%40@host.docker.internal:27017/?authSource=admin
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

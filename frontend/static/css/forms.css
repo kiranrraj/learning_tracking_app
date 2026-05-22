@@ -1,0 +1,1010 @@
+/* ═══════════════════════════════════════════════════════════════
+   forms.css — inputs, selects, textareas, submit button,
+               flash messages, settings UI
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Form card wrapper ── */
+.form-card {
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 680px;
+}
+
+/* ── Add Log page — full-width 2-column layout ── */
+.addlog-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-radius: 14px;
+  padding: 32px;
+}
+
+.addlog-col-left,
+.addlog-col-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.addlog-col-right {
+  gap: 0;
+}
+
+.addlog-learned-group textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.addlog-challenges-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+
+@media (max-width: 860px) {
+  .addlog-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.duration-calc {
+  display: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ai);
+  margin-top: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--tx2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-label span {
+  color: var(--danger);
+  margin-left: 3px;
+}
+
+.form-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--tx3);
+  margin-top: 5px;
+}
+
+.inline-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ── Native controls ── */
+input,
+select,
+textarea {
+  width: 100%;
+  background: var(--s3);
+  border: 1px solid var(--b1);
+  border-radius: 7px;
+  padding: 10px 14px;
+  color: var(--tx);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--b2);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b95a3' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+/* ── Submit button — compact, right-aligned, outline → fill on hover ── */
+.submit-btn {
+  display: block;
+  width: auto;
+  margin-left: auto;
+  padding: 8px 20px;
+  border-radius: 7px;
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+  margin-top: 4px;
+}
+
+.submit-btn:hover,
+.submit-btn:active {
+  background: var(--gold);
+  color: #1a1200;
+}
+
+.secondary-btn {
+  background: var(--s3);
+  border: 1px solid var(--b1);
+  border-radius: 7px;
+  color: var(--tx2);
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  margin-top: 0;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.secondary-btn:hover {
+  border-color: var(--b2);
+  color: var(--tx);
+}
+
+.danger-btn {
+  background: #2a0a0a;
+  border: 1px solid #4a1010;
+  border-radius: 7px;
+  color: var(--danger);
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  margin-top: 0;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.danger-btn:hover {
+  border-color: var(--danger);
+  color: #fca5a5;
+}
+
+
+/* ── Flash messages ── */
+.msg {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.msg.success {
+  background: var(--ai-bg);
+  border: 1px solid var(--ai);
+  color: var(--ai);
+  display: block;
+}
+
+.msg.error {
+  background: #2a0a0a;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  display: block;
+}
+
+/* ── Settings — duration toggle ── */
+.duration-toggle {
+  display: flex;
+  gap: 0;
+  margin-bottom: 10px;
+  background: var(--s3);
+  border: 1px solid var(--b1);
+  border-radius: 7px;
+  padding: 3px;
+  width: fit-content;
+}
+
+.dur-mode-btn {
+  padding: 6px 18px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  background: none;
+  color: var(--tx2);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all .15s;
+}
+
+.dur-mode-btn.active {
+  background: var(--gold-bg);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.duration-inputs {
+  margin-top: 0;
+}
+
+/* ── Settings — live config preview ── */
+.cfg-preview {
+  background: var(--s3);
+  border: 1px solid var(--b2);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cfg-preview-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--tx);
+}
+
+.cfg-preview-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--tx2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  min-width: 60px;
+}
+
+/* ── LC problem rows ── */
+.lcp-add-btn {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.lcp-row {
+  background: var(--b1);
+  border: 1px solid color-mix(in srgb, var(--b1) 60%, transparent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lcp-row-top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.lcp-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lcp-row-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.lcp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lcp-field-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--tx3);
+}
+
+.lcp-field select {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.lcp-remove-btn {
+  background: none;
+  border: 1px solid var(--b1);
+  border-radius: 6px;
+  color: var(--tx3);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 5px 8px;
+  flex-shrink: 0;
+  transition: all .15s;
+}
+
+.lcp-remove-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+@media (max-width: 600px) {
+  .lcp-row-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Confidence star rating ── */
+.star-rating {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  color: var(--b2);
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+  padding: 0 2px;
+  transition: color .1s, transform .1s;
+}
+
+.star-btn:hover,
+.star-btn.filled {
+  color: var(--gold);
+}
+
+.star-btn:active {
+  transform: scale(1.2);
+}
+
+/* ── Journey summary card ── */
+.journey-active-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ai);
+  background: var(--ai-bg);
+  border: 1px solid var(--ai);
+  border-radius: 4px;
+  padding: 3px 8px;
+  margin-bottom: 20px;
+}
+
+.journey-summary-grid {
+  display: grid;
+  gap: 0;
+}
+
+/* ── Settings summary card ── */
+#journey-summary-card {
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--gold) 10%, var(--s2)) 0%,
+    var(--s2) 65%);
+  border-color: color-mix(in srgb, var(--gold) 35%, var(--b1));
+}
+
+.js-progress-track {
+  height: 4px;
+  background: var(--b1);
+}
+
+.js-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 60%, #fff));
+  transition: width .5s ease;
+}
+
+.js-body {
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.js-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.js-week-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tx2);
+  line-height: 1.2;
+}
+
+.js-week-label strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.js-week-label em {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--tx2);
+}
+
+.js-dates {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--tx2);
+  margin-top: 6px;
+}
+
+.js-pct-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-bg);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 6px;
+  padding: 5px 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.js-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.js-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: color-mix(in srgb, var(--s3) 80%, var(--gold) 5%);
+  border: 1px solid var(--b1);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.js-chip-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--tx3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.js-chip-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tx);
+  line-height: 1.2;
+}
+
+.js-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 11px 16px;
+  background: color-mix(in srgb, var(--gold) 12%, var(--s3));
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--b1));
+  border-radius: 9px;
+  color: var(--gold);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+  letter-spacing: 0.2px;
+}
+
+.js-edit-btn:hover {
+  background: color-mix(in srgb, var(--gold) 20%, var(--s3));
+  border-color: var(--gold);
+}
+
+/* ── Form section dividers ── */
+.cfg-section {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--b1);
+}
+
+.cfg-section-last {
+  padding-bottom: 0;
+  margin-bottom: 24px;
+  border-bottom: none;
+}
+
+.cfg-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--tx3);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cfg-section-num {
+  font-size: 9px;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.cfg-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+/* ── Settings info banner ── */
+.settings-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--gold-bg);
+  border: 1px solid #4a3510;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  max-width: 520px;
+  font-size: 13px;
+  color: #e0c060;
+  line-height: 1.55;
+}
+
+.settings-info-box strong {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 2px;
+  color: var(--gold);
+}
+
+.settings-info-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  color: var(--gold);
+  margin-top: 1px;
+}
+
+/* ── Danger zone ── */
+.danger-zone {
+  border-color: rgba(220, 60, 60, 0.25);
+}
+
+.danger-zone-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--danger);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.danger-zone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--b1);
+}
+
+.danger-zone-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx);
+  margin-bottom: 2px;
+}
+
+.danger-zone-desc {
+  font-size: 12px;
+  color: var(--tx3);
+  line-height: 1.5;
+}
+
+.danger-btn {
+  flex-shrink: 0;
+  padding: 7px 16px;
+  border-radius: 7px;
+  border: 1px solid rgba(220, 60, 60, 0.4);
+  background: none;
+  color: var(--danger);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+
+.danger-btn:hover {
+  background: rgba(220, 60, 60, 0.1);
+  border-color: var(--danger);
+}
+
+/* ── Settings — DSA/SD split slider ── */
+.split-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.split-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--b1);
+}
+
+.split-bar-dsa {
+  background: var(--gold);
+  transition: width .15s;
+}
+
+.split-bar-sd {
+  background: var(--sd);
+  transition: width .15s;
+}
+
+.split-slider-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.split-slider-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+input[type="range"].ratio-range {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--b2);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+input[type="range"].ratio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+}
+
+input[type="range"].ratio-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+}
+
+/* ── Settings — study days ── */
+.study-days-picker {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.study-day-btn {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--b2);
+  background: var(--s3);
+  color: var(--tx3);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.study-day-btn.active {
+  background: var(--gold-bg);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.study-day-btn:hover:not(.active) {
+  border-color: var(--b2);
+  color: var(--tx2);
+}
+
+/* ── Settings two-column layout ── */
+.settings-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.settings-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-left .form-card {
+  max-width: none;
+  flex: 1;
+}
+
+.settings-right {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-right .cfg-feasibility {
+  flex: 1;
+}
+
+/* ── Settings — feasibility panel ── */
+.cfg-feasibility {
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Loading bar at top */
+.feas-loading-bar {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background-size: 200% 100%;
+  animation: feas-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes feas-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* Hero */
+.feas-hero {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--gold) 12%, var(--s1)) 0%,
+    var(--s1) 65%);
+  border-bottom: 1px solid var(--b1);
+  padding: 28px 24px 22px;
+}
+
+.feas-hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  opacity: 0.8;
+}
+
+.feas-hero-num-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.feas-hero-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 52px;
+  color: var(--gold);
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.feas-hero-unit {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--tx3);
+  padding-bottom: 8px;
+}
+
+.feas-hero-dates {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--tx);
+  margin-bottom: 5px;
+}
+
+.feas-hero-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--tx3);
+  letter-spacing: 0.3px;
+}
+
+/* Body */
+.feas-body {
+  padding: 20px 22px 22px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.feas-section-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--tx3);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feas-section-title:first-child {
+  margin-top: 0;
+}
+
+.feas-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--b1);
+}
+
+/* Track rows */
+.feas-track-item {
+  margin-bottom: 13px;
+}
+
+.feas-track-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.feas-track-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.feas-track-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--tx3);
+}
+
+.feas-track-pct {
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.feas-track-bar-bg {
+  height: 5px;
+  background: var(--s3);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.feas-track-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  opacity: 0.9;
+  transition: width .35s cubic-bezier(.4,0,.2,1);
+}
+
+.feas-track-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--tx3);
+}
+
+/* Line chart */
+.feas-diff-chart-wrap {
+  margin-bottom: 10px;
+}
+
+/* Legend (shared) */
+.diff-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.diff-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--tx3);
+}
+
+.diff-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-control {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-right {
+    position: static;
+  }
+}

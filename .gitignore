@@ -1,0 +1,27 @@
+# LearnTrack Gitignore
+
+# Data and Git Repo
+mongodb_data/
+git_repo/
+
+# Python caching
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+env/
+venv/
+ENV/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# App logs and pids
+.learntrack.pid
+.learntrack.port
+.learntrack.log
+backend/.learntrack.log
+backend/.learntrack.pid
+backend/.learntrack.port

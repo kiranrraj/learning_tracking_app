@@ -1,0 +1,110 @@
+<section id="page-addlog" class="page">
+  <div class="eyebrow">Daily Practice</div>
+  <h1>Add Daily Log</h1>
+
+  <div class="addlog-layout" id="log-form">
+
+    <!-- ── Left column: meta fields ── -->
+    <div class="addlog-col-left">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date <span>*</span></label>
+          <input type="date" id="f-date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hours Spent <span>*</span></label>
+          <input type="number" id="f-hours" min="0.5" max="12" step="0.5" placeholder="e.g. 2" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Track <span>*</span></label>
+          <select id="f-track">
+            <option value="">Select track…</option>
+            <option value="sd">System Design</option>
+            <option value="leetcode">DSA</option>
+            <option value="python">Python</option>
+            <option value="ai">AI / ML</option>
+          </select>
+        </div>
+        <div class="form-group" style="visibility:hidden">
+          <label class="form-label">&nbsp;</label>
+          <input type="hidden" id="f-week" value="1" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Topic / Title <span>*</span></label>
+        <input type="text" id="f-topic" placeholder="What did you study today?" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">LeetCode Done</label>
+          <input type="number" id="f-leetcode-count" min="0" max="20" step="1" placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Difficulty</label>
+          <select id="f-leetcode-difficulty">
+            <option value="">Select difficulty…</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mood</label>
+        <div class="mood-btns" id="f-mood-btns">
+          <button type="button" class="mood-btn" data-mood="frustrated" onclick="setMood('frustrated')" title="Frustrated">😤</button>
+          <button type="button" class="mood-btn" data-mood="okay"       onclick="setMood('okay')"       title="Okay">😐</button>
+          <button type="button" class="mood-btn" data-mood="good"       onclick="setMood('good')"       title="Good">😊</button>
+          <button type="button" class="mood-btn" data-mood="great"      onclick="setMood('great')"      title="Great">🔥</button>
+        </div>
+        <input type="hidden" id="f-mood" value="" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Understanding</label>
+        <div class="star-rating" id="f-confidence-stars">
+          <button type="button" class="star-btn" onclick="setConfidence(1)">★</button>
+          <button type="button" class="star-btn" onclick="setConfidence(2)">★</button>
+          <button type="button" class="star-btn" onclick="setConfidence(3)">★</button>
+          <button type="button" class="star-btn" onclick="setConfidence(4)">★</button>
+          <button type="button" class="star-btn" onclick="setConfidence(5)">★</button>
+        </div>
+        <input type="hidden" id="f-confidence" value="0" />
+        <div class="form-hint" id="f-confidence-label">How well did you understand this topic?</div>
+      </div>
+
+      <!-- Problems section — only visible for DSA track -->
+      <div class="form-group" id="lc-problems-section" style="display:none">
+        <label class="form-label">Problems Logged</label>
+        <div id="lc-problem-rows"></div>
+        <button type="button" class="secondary-btn lcp-add-btn" onclick="addProblemRow()">+ Add Problem</button>
+      </div>
+
+    </div>
+
+    <!-- ── Right column: written reflection ── -->
+    <div class="addlog-col-right">
+
+      <div class="form-group addlog-learned-group">
+        <label class="form-label">What I Learned <span>*</span></label>
+        <textarea id="f-learned" placeholder="Summarise what you understood or built…"></textarea>
+      </div>
+
+      <div class="form-group addlog-challenges-group">
+        <label class="form-label">Challenges</label>
+        <textarea id="f-challenges" placeholder="What was confusing or tricky? (optional)"></textarea>
+      </div>
+
+      <button class="submit-btn" type="button" onclick="saveLog()">Save Log Entry</button>
+
+    </div>
+
+  </div>
+</section>

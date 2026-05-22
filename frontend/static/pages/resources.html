@@ -1,0 +1,66 @@
+<section id="page-resources" class="page">
+  <div class="eyebrow">Books, links, videos &amp; courses</div>
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px">
+    <h1 style="margin-bottom:0">Resources</h1>
+    <button class="submit-btn" style="font-size:12px;padding:8px 16px;margin-top:6px;white-space:nowrap" onclick="toggleResourceForm()">+ Add Resource</button>
+  </div>
+
+  <!-- ── Add resource form ── -->
+  <div id="resource-form-card" class="adv-card" style="display:none;margin-bottom:24px">
+    <div class="adv-card-header">
+      <div class="adv-card-title">New Resource</div>
+      <button class="secondary-btn" style="font-size:10px;padding:4px 10px" onclick="toggleResourceForm()">Cancel</button>
+    </div>
+    <div class="resource-form-grid">
+      <div class="resource-form-row">
+        <label class="form-label">Title <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="rf-title" class="form-input" placeholder="e.g. Designing Data-Intensive Applications" />
+      </div>
+      <div class="resource-form-row">
+        <label class="form-label">URL</label>
+        <input type="url" id="rf-url" class="form-input" placeholder="https://…" />
+      </div>
+      <div class="resource-form-2col">
+        <div>
+          <label class="form-label">Type</label>
+          <select id="rf-type" class="form-input">
+            <option value="link">Link</option>
+            <option value="video">Video</option>
+            <option value="book">Book</option>
+            <option value="course">Course</option>
+            <option value="article">Article</option>
+            <option value="paper">Paper</option>
+            <option value="podcast">Podcast</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Track</label>
+          <select id="rf-track" class="form-input">
+            <option value="">All tracks</option>
+            <option value="python">Python</option>
+            <option value="ai">AI / ML</option>
+            <option value="sd">System Design</option>
+            <option value="leetcode">DSA</option>
+          </select>
+        </div>
+      </div>
+      <div class="resource-form-row">
+        <label class="form-label">Notes</label>
+        <textarea id="rf-notes" class="form-input" rows="2" placeholder="Why is this useful? What to focus on?"></textarea>
+      </div>
+    </div>
+    <button class="submit-btn" style="margin-top:14px;padding:9px 24px" onclick="saveResource()">Save Resource</button>
+  </div>
+
+  <!-- ── Filters ── -->
+  <div class="resource-filters">
+    <input type="text" id="resource-search" class="resource-search-input"
+      placeholder="Search resources…" oninput="setResSearch(this.value)" />
+    <div class="tab-bar" id="resource-track-bar"></div>
+    <div class="resource-type-filter" id="resource-type-bar"></div>
+  </div>
+
+  <!-- ── Resource list ── -->
+  <div id="resource-list"></div>
+
+</section>

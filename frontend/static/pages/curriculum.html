@@ -1,0 +1,35 @@
+<section id="page-curriculum" class="page">
+  <div class="eyebrow">Foundation Phase</div>
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:4px">
+    <h1 style="margin-bottom:0">Curriculum</h1>
+    <button class="secondary-btn" style="font-size:11px;padding:7px 14px;margin-top:6px;white-space:nowrap" onclick="exportAllNotes()">Export Notes ↓</button>
+  </div>
+
+  <!-- ── Spaced repetition queue ── -->
+  <div id="review-queue-section" style="display:none;margin-bottom:24px">
+    <div class="adv-card">
+      <div class="adv-card-header">
+        <div class="adv-card-title">Spaced Repetition Queue</div>
+        <span class="review-queue-count" id="review-queue-count"></span>
+      </div>
+      <div id="review-queue"></div>
+    </div>
+  </div>
+
+  <div id="flagged-topics-section" style="display:none;margin-bottom:24px">
+    <div class="adv-card">
+      <div class="adv-card-header">
+        <div class="adv-card-title">Revision List</div>
+        <span class="review-queue-count" id="flagged-count"></span>
+      </div>
+      <div id="flagged-topics-list"></div>
+    </div>
+  </div>
+
+  <div class="tab-bar" id="curriculum-tab-bar"></div>
+
+  <div class="month-bar" id="month-bar"></div>
+
+  <div class="week-cards-grid" id="week-cards"></div>
+
+</section>

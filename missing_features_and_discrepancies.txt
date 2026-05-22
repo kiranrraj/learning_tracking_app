@@ -1,0 +1,170 @@
+================================================================================
+LEARNTRACK APP — INDEPTH CODEBASE EVALUATION: MISSING FEATURES & DISCREPANCIES
+================================================================================
+This document provides a line-by-line, in-depth evaluation comparing the actual
+codebase implementation against the specification defined in JOURNEY_DESIGN.md.
+It identifies missing features, hardcoded assumptions, and architectural
+mismatches to guide future code evaluations.
+
+--------------------------------------------------------------------------------
+1. OUTDATED/CONTRADICTORY ALGORITHMS IN THE SPECIFICATION (JOURNEY_DESIGN.md)
+--------------------------------------------------------------------------------
+* Location in JOURNEY_DESIGN.md:
+  - Section 6: finalizes Month 1 split as: Easy 60%, Medium 35%, Hard 5%.
+  - Section 9 (Line 160-166): lists an outdated pseudocode algorithm:
+    ```python
+    def dsa_difficulty_split(month: int) -> dict:
+        t = min(1.0, (month - 1) / 5.0)
+        return {
+            "easy":   round(0.75 - 0.55 * t, 3), # Month 1 = 75% Easy
+            "medium": round(0.25 + 0.25 * t, 3), # Month 1 = 25% Medium
+            "hard":   round(0.30 * t, 3),        # Month 1 = 0% Hard
+        }
+    ```
+* Actual Implementation:
+  - backend/journey_algo.py (Line 17-26):
+    Implements the Section 6 specification curve (60% / 35% / 5% for Month 1),
+    NOT Section 9's outdated code.
+* Mismatch:
+  The pseudocode in Section 9 of the spec is outdated and directly contradicts
+  the finalized progression curve specified in Section 6.
+
+* Location in JOURNEY_DESIGN.md:
+  - Section 10 (Line 200-203):
+    ```python
+    def compute_feasibility(config):
+        total_hours = config.duration_weeks * config.weekly_hours_goal
+        project_hours = total_hours * 0.20
+        track_pool = total_hours * 0.80
+    ```
+* Actual Implementation:
+  - backend/journey_algo.py (Line 127-135):
+    Uses a 15% project allocation and an 85% pool split, consistent with Section 2:
+    `Projects = 15%`, `Python = 10%`, `AI = 20%`, `Behavioral = 5%`, `DSA+SD pool = 50%`.
+* Mismatch:
+  The Section 10 pseudocode assumes an outdated split where Projects took 20%
+  and the remaining pool took 80%.
+
+--------------------------------------------------------------------------------
+2. HARDCODED STUDY DAYS & STREAK CALCULATIONS (PHASE 4 SPECIFICATIONS)
+--------------------------------------------------------------------------------
+* Location in JOURNEY_DESIGN.md:
+  - Phase 4 pending list (Line 332-335):
+    - [ ] Streak only counts missed study days (respects `study_days`)
+    - [ ] `/api/journey` response includes `study_days`, `missed_study_days_this_week`
+
+* Actual Backend Implementation:
+  - backend/routes/journey.py (Line 90-208):
+    The `/api/journey` endpoint returns a wealth of pacing variables, but
+    completely omits both `study_days` and `missed_study_days_this_week`.
+  - backend/routes/stats.py (Line 326-337):
+    Calculates the current streak strictly on consecutive calendar days:
+    ```python
+    study_dates = sorted({log["date"] for log in raw_logs if log.get("date")}, reverse=True)
+    streak = 0
+    if study_dates:
+        today = date.today()
+        check = today
+        for d_str in study_dates:
+            d = date.fromisoformat(d_str)
+            if d == check or d == check - timedelta(days=1):
+                streak += 1
+                check = d
+            elif d < check - timedelta(days=1):
+                break
+    ```
+    This does not check the user's configured `study_days` list. If a user sets
+    their study schedule to Monday-Friday, their streak breaks on the weekend
+    even if they completed all their planned study sessions.
+
+* Actual Frontend Implementation:
+  - frontend/static/js/dashboard.js (Line 303-317, Line 331-339):
+    Hardcodes Sunday as the only non-study day in `isRequiredStudyDay`, entirely
+    ignoring the user's custom `study_days` configuration stored in the state:
+    ```javascript
+    function isRequiredStudyDay(date) {
+      return date.getDay() !== 0; // Hardcoded Sunday skip, ignores custom configuration
+    }
+    ```
+    This helper is used directly inside `countCurrentStreak`, `countBestStreak`,
+    and `countMissedDays`. As a result, the streak is calculated incorrectly in
+    the UI for any user who does not study a standard Mon-Sat schedule.
+
+--------------------------------------------------------------------------------
+3. COMPLETELY UNIMPLEMENTED WEEKLY PLANNER AUTO-DEFAULTS (PHASE 3 SPECIFICATIONS)
+--------------------------------------------------------------------------------
+* Location in JOURNEY_DESIGN.md:
+  - Phase 3 pending list (Line 328-330):
+    - [ ] Auto-fill planner from `/api/journey/weekly-targets`
+    - [ ] Warning when user deviates from difficulty curve
+
+* Actual Backend Implementation:
+  - backend/routes/journey.py (Line 26-40):
+    Exposes the `/api/journey/weekly-targets` endpoint successfully.
+
+* Actual Frontend Implementation:
+  - frontend/static/js/planner.js:
+    This file has absolutely no references to `/api/journey/weekly-targets`
+    or `weekly-targets`.
+  - Mismatch:
+    The weekly planner does not auto-fill default values based on the backend's
+    progressive difficulty calculation. The inputs remain blank/manual, and
+    no warning is shown when the user deviates from the difficulty curve.
+
+--------------------------------------------------------------------------------
+4. MISSING SYSTEM DESIGN (SD) DIFFICULTY CHART (PHASE 2 SPECIFICATIONS)
+--------------------------------------------------------------------------------
+* Location in JOURNEY_DESIGN.md:
+  - Phase 2 pending list (Line 322-327):
+    - [ ] Progressive difficulty chart for DSA and SD
+
+* Actual Frontend Implementation:
+  - frontend/static/js/settings.js (Line 421-427, Line 433-441):
+    The settings page only generates and displays a difficulty chart for DSA.
+    The header is hardcoded to `"DSA Difficulty · % by Month"`.
+    The Svg builder `_buildDiffChartSvg(totalMonths)` only calculates and plots
+    the DSA progression curve points (`0.60 - 0.40 * t` for easy, etc.):
+    ```javascript
+    for (let m = 1; m <= totalMonths; m++) {
+      const t = Math.min(1.0, (m - 1) / 5.0);
+      easyPts.push(Math.round((0.60 - 0.40 * t) * 100));
+      medPts.push(Math.round((0.35 + 0.15 * t) * 100));
+      hardPts.push(Math.round((0.05 + 0.25 * t) * 100));
+    }
+    ```
+    There is no chart or calculation for the System Design (SD) stepped phase
+    difficulty curve (50/40/10 -> 30/50/20 -> 20/45/35).
+
+--------------------------------------------------------------------------------
+5. COMPLETELY UNIMPLEMENTED BEHAVIORAL TRACK AND CURRICULUM WEEKS (PHASE 5)
+--------------------------------------------------------------------------------
+* Location in JOURNEY_DESIGN.md:
+  - Phase 5 pending list (Line 336-339):
+    - [ ] Behavioral curriculum content (STAR story templates, question bank)
+    - [ ] Tag SD curriculum topics with easy/medium/hard difficulty
+
+* Actual Backend Implementation:
+  - backend/seeds/topic_bank_seed.py & backend/seed.py:
+    There is absolutely no behavioral curriculum topics, questions, or STAR
+    story templates seeded in the database.
+    The word "behavioral" is only mentioned once in the entire `seed.py` file,
+    in a text string describing a mock interview block:
+    `"Full 90-minute mock: 2 coding problems + 15-min behavioral questions"`.
+  - Mismatch:
+    The curriculum seeds are hardcoded to exactly 4 tracks: `"python"`, `"ai"`,
+    `"sd"`, and `"leetcode"` (DSA).
+    The specification states there are 6 tracks (`Projects`, `Python`, `AI / ML`,
+    `Behavioral`, `DSA`, `System Design`), meaning `Projects` and `Behavioral`
+    are missing from the main curriculum schedule entirely.
+
+--------------------------------------------------------------------------------
+6. ARCHITECTURAL / DB SCHEMA DISCREPANCIES
+--------------------------------------------------------------------------------
+* Track Naming Mismatch:
+  The specification uses `"DSA"` and `"System Design"` as the names for the
+  technical tracks.
+  However, in the database and endpoints:
+  - The DSA track is saved as `"leetcode"`.
+  - The System Design track is saved as `"sd"`.
+  This results in complex mapping logic in both `dashboard.js` and `stats.py`.
+================================================================================

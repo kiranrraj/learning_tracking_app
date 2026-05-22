@@ -1,0 +1,19 @@
+<section id="page-history" class="page">
+  <div class="eyebrow">Study Journal</div>
+  <h1>Log History</h1>
+
+  <div class="history-search">
+    <input type="text" id="history-search-input" placeholder="Search topics, notes, challenges…" oninput="searchHistory(this.value)" />
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-btn active" data-track="all"      onclick="filterLogs('all')">All</button>
+    <button class="filter-btn"        data-track="python"   onclick="filterLogs('python')">Python</button>
+    <button class="filter-btn"        data-track="ai"       onclick="filterLogs('ai')">AI / ML</button>
+    <button class="filter-btn"        data-track="sd"       onclick="filterLogs('sd')">System Design</button>
+    <button class="filter-btn"        data-track="leetcode" onclick="filterLogs('leetcode')">DSA</button>
+  </div>
+
+  <div id="dsa-problem-stats" style="display:none"></div>
+  <div id="history-list"></div>
+</section>
