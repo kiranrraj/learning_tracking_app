@@ -1,3 +1,4 @@
+import logging
 from datetime import date, timedelta
 
 from fastapi import APIRouter
@@ -9,6 +10,7 @@ from seeds.hour_targets_seed import weekly_total_for_week
 from journey_algo import compute_feasibility, compute_weekly_targets
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
 class FeasibilityRequest(BaseModel):
@@ -48,18 +50,30 @@ async def get_config():
 
 @router.post("/api/config")
 async def upsert_config(cfg: JourneyConfig):
-    await db()["journey_config"].update_one(
-        {},
-        {"$set": cfg.model_dump()},
-        upsert=True,
-    )
-    return cfg.model_dump()
+    logger.info("💾 Saving/Updating Journey Config: %s", cfg.model_dump())
+    try:
+        await db()["journey_config"].update_one(
+            {},
+            {"$set": cfg.model_dump()},
+            upsert=True,
+        )
+        logger.info("✅ Journey Config successfully saved to database.")
+        return cfg.model_dump()
+    except Exception as exc:
+        logger.error("❌ Failed to save Journey Config to database: %s", exc)
+        raise exc
 
 
 @router.delete("/api/config/start-date")
 async def reset_start_date():
-    await db()["journey_config"].update_one({}, {"$unset": {"start_date": ""}})
-    return {"reset": "start_date"}
+    logger.info("🗑️ Resetting start date in Journey Config.")
+    try:
+        await db()["journey_config"].update_one({}, {"$unset": {"start_date": ""}})
+        logger.info("✅ Start date successfully unset in database.")
+        return {"reset": "start_date"}
+    except Exception as exc:
+        logger.error("❌ Failed to reset start date: %s", exc)
+        raise exc
 
 
 @router.delete("/api/data")

@@ -3,6 +3,7 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
@@ -89,6 +90,28 @@ async def pymongo_error_handler(request: Request, exc: PyMongoError):
     database.mark_unavailable(exc)
     logger.warning("MongoDB error while handling request: %s", exc)
     return database_unavailable_response()
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    errors = exc.errors()
+    err_msgs = []
+    for err in errors:
+        loc = " -> ".join(str(x) for x in err.get("loc", []))
+        msg = err.get("msg", "Unknown error")
+        typ = err.get("type", "")
+        err_msgs.append(f"Field '{loc}': {msg} (Type: {typ})")
+    
+    logger.error(
+        "❌ Request validation failed on %s %s!\nErrors:\n  * %s",
+        request.method,
+        request.url.path,
+        "\n  * ".join(err_msgs)
+    )
+    return JSONResponse(
+        status_code=422,
+        content={"detail": errors},
+    )
 
 
 @app.get("/api/health")
